@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CLB Toán Học - Trường THPT Tân Trụ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Roboto', sans-serif; font-size: 16px; line-height: 1.6; color: #333; }
+
+        /* --- BANNER --- */
+        .banner {
+            background: url("https://images.unsplash.com/photo-1509228468518-180dd4864904?q=80&w=1600&auto=format&fit=crop") no-repeat center center;
+            background-size: cover;
+            padding-top: 12rem;                
+            padding-bottom: 12rem;   
+            text-align: center !important;
+            color: darkred !important; 
+            position: relative;
+        }
+        .banner::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: rgba(255, 255, 255, 0.75);
+            z-index: 1;
+        }
+        .banner h2 {
+            position: relative;
+            z-index: 2;
+            font-size: 3rem;
+            text-transform: uppercase;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+            margin: 0;
+            font-weight: 700;
+        }
+
+        /* --- SLOGAN --- */
+        .slogan {
+            background-color: rgb(248, 249, 250) !important;
+            text-align: center !important;
+            width: 100%;
+            padding-top: 4rem;
+            padding-bottom: 4rem;
+        }
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            margin-top: -1px;
+            max-width: 100%;
+            padding-right: 3rem; 
+            padding-left: 3rem;
+            justify-content: center;
+        }
+        .block_3 {
+            flex: 0 0 auto;
+            width: 33.33333333%;
+            padding: 15px;
+        }
+        .block_3 h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: #d63031;
+        }
+        
+        /* --- NỘI DUNG CHÍNH --- */
+        .content-section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .content-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center; 
+            margin-bottom: 4rem;
+        }
+        
+        .content-row:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .content-img {
+            flex: 0 0 50%; 
+            max-width: 50%;
+            padding: 20px;
+        }
+
+        .content-img img {
+            width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            transition: transform 0.3s;
+            object-fit: cover;
+            height: 300px;
+        }
+        
+        .content-img img:hover {
+            transform: scale(1.03);
+        }
+
+        .content-text {
+            flex: 0 0 50%; 
+            max-width: 50%;
+            padding: 20px;
+            text-align: justify;
+        }
+
+        .content-text h3 {
+            color: #2d3436;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #d63031;
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+
+        /* --- FORM ĐĂNG KÝ (MỚI THÊM) --- */
+        .registration-section {
+            background: linear-gradient(135deg, #74b9ff 0%, #a29bfe 100%);
+            padding: 4rem 1rem;
+        }
+
+        .reg-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 3rem 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .reg-container h3 {
+            color: #d63031;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+        }
+
+        .reg-container p {
+            margin-bottom: 2rem;
+            color: #636e72;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: #2d3436;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            font-size: 16px;
+            border: 1px solid #dfe6e9;
+            border-radius: 8px;
+            transition: all 0.3s;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #d63031;
+            box-shadow: 0 0 0 3px rgba(214, 48, 49, 0.1);
+        }
+
+        .btn-submit {
+            display: inline-block;
+            background-color: #d63031;
+            color: #fff;
+            padding: 12px 40px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+            margin-top: 1rem;
+            width: 100%;
+        }
+
+        .btn-submit:hover {
+            background-color: #b71c1c;
+            transform: translateY(-2px);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            padding: 3rem 0;
+            /* margin-top: 2rem; Xóa cái này vì đã có section đăng ký ở trên */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="banner">
+        <h2>CLB TOÁN HỌC<br>TRƯỜNG THPT TÂN TRỤ</h2>
+    </div>
+
+    <div class="slogan">
+        <div class="row">
+            <div class="block_3">
+                <img src="https://cdn-icons-png.flaticon.com/512/3771/3771278.png" style="height: 60px; margin-bottom: 10px;">
+                <h3>ĐAM MÊ</h3>
+                <p class="text-content">Nơi hội tụ những học sinh yêu thích vẻ đẹp của những con số và định lý.</p>
+            </div>
+            <div class="block_3">
+                <img src="https://cdn-icons-png.flaticon.com/512/2997/2997235.png" style="height: 60px; margin-bottom: 10px;">
+                <h3>SÁNG TẠO</h3>
+                <p class="text-content">Áp dụng Toán học vào thực tiễn, lập trình và giải quyết vấn đề cuộc sống.</p>
+            </div>
+            <div class="block_3">
+                <img src="https://cdn-icons-png.flaticon.com/512/1995/1995515.png" style="height: 60px; margin-bottom: 10px;">
+                <h3>KẾT NỐI</h3>
+                <p class="text-content">Giao lưu, học hỏi và chia sẻ kiến thức giữa các thành viên và thầy cô.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-section">
+        
+        <div class="content-row">
+            <div class="content-img">
+                <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?q=80&w=800&auto=format&fit=crop" alt="Sinh hoạt chuyên đề">
+            </div>
+            <div class="content-text">
+                <h3>Sinh Hoạt Chuyên Đề</h3>
+                <p>Hàng tuần, CLB tổ chức các buổi sinh hoạt chuyên đề về Đại số, Hình học và Toán ứng dụng. Đây là cơ hội để các bạn thành viên cùng nhau thảo luận những bài toán khó, tìm ra những cách giải hay và độc đáo bằng máy tính cầm tay Casio hoặc tư duy logic mới lạ.</p>
+            </div>
+        </div>
+
+        <div class="content-row">
+            <div class="content-img">
+                <img src="https://images.unsplash.com/photo-1596495578065-6e0763fa1178?q=80&w=800&auto=format&fit=crop" alt="Đấu trường toán học">
+            </div>
+            <div class="content-text">
+                <h3>Đấu Trường Toán Học</h3>
+                <p>Các cuộc thi "Rung Chuông Vàng" và giao hữu với các trường bạn được tổ chức thường xuyên. Không chỉ là cạnh tranh, đây là sân chơi để rèn luyện bản lĩnh thi cử và chuẩn bị hành trang tốt nhất cho các kỳ thi Học sinh giỏi và Tốt nghiệp THPT Quốc gia.</p>
+            </div>
+        </div>
+
+        <div class="content-row">
+            <div class="content-img">
+                <img src="https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?q=80&w=800&auto=format&fit=crop" alt="Hoạt động STEM">
+            </div>
+            <div class="content-text">
+                <h3>STEM & Ứng Dụng Thực Tiễn</h3>
+                <p>Toán học không hề khô khan! Tại CLB, chúng mình cùng nhau thực hiện các dự án STEM thú vị như chế tạo tên lửa nước, mô hình hình học không gian, hay lập trình các bài toán mô phỏng thực tế. Đây là nơi lý thuyết sách giáo khoa bước ra ngoài cuộc sống.</p>
+            </div>
+        </div>
+
+        <div class="content-row">
+            <div class="content-img">
+                <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=800&auto=format&fit=crop" alt="Góc chia sẻ">
+            </div>
+            <div class="content-text">
+                <h3>Góc Chia Sẻ & Mentoring</h3>
+                <p>Với tinh thần "người đi trước rước người đi sau", các anh chị cựu học sinh và học sinh khối 12 thường xuyên tổ chức các buổi chia sẻ bí kíp ôn thi, phương pháp học tập hiệu quả và định hướng chọn ngành nghề liên quan đến Toán - Tin cho các em khóa dưới.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="registration-section">
+        <div class="reg-container">
+            <h3>Đăng Ký Gia Nhập</h3>
+            <p>Hãy điền thông tin bên dưới để trở thành thành viên chính thức của CLB Toán Học Tân Trụ.</p>
+            
+            <form action="#" method="POST">
+                <div class="form-group">
+                    <label for="fullname">Họ và Tên:</label>
+                    <input type="text" id="fullname" class="form-control" placeholder="Nhập họ tên của bạn" required>
+                </div>
+
+                <div class="row" style="padding:0; justify-content: space-between;">
+                    <div class="form-group" style="width: 48%;">
+                        <label for="class">Lớp:</label>
+                        <input type="text" id="class" class="form-control" placeholder="VD: 10A1" required>
+                    </div>
+                    <div class="form-group" style="width: 48%;">
+                        <label for="phone">Số điện thoại / Zalo:</label>
+                        <input type="tel" id="phone" class="form-control" placeholder="09xxx..." required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="reason">Tại sao bạn muốn tham gia CLB?</label>
+                    <textarea id="reason" class="form-control" rows="4" placeholder="Chia sẻ một chút về sở thích toán học của bạn..."></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit">GỬI ĐĂNG KÝ</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 CLB Toán Học - Trường THPT Tân Trụ</p>
+        <p>Địa chỉ: Trường THPT Tân Trụ, Long An - Email: clbtoanhoc@thpttantru.edu.vn</p>
+    </footer>
+
+</body>
+</html>
